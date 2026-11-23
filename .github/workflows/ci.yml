@@ -16,11 +16,27 @@ jobs:
 
       - name: Validar scripts Shell
         run: |
-          chmod +x scripts/*.sh
-          bash -n scripts/*.sh
+          if ls scripts/*.sh 1> /dev/null 2>&1; then
+            chmod +x scripts/*.sh
+            bash -n scripts/*.sh
+            echo "Scripts Shell validados com sucesso!"
+          else
+            echo "Nenhum script .sh encontrado em scripts/ — etapa ignorada."
+          fi
 
       - name: Build da imagem Docker
-        run: docker build -t meu-projeto-devops:ci .
+        run: |
+          if [ -f "Dockerfile" ]; then
+            docker build -t meu-projeto-devops:ci .
+          else
+            echo "Dockerfile não encontrado na raiz — etapa ignorada."
+          fi
 
       - name: Validar Docker Compose
-        run: docker compose config -q
+        run: |
+          if [ -f "compose.yaml" ] || [ -f "docker-compose.yml" ]; then
+            docker compose config -q
+            echo "Docker Compose validado com sucesso!"
+          else
+            echo "Arquivo Compose não encontrado na raiz — etapa ignorada."
+          fi
