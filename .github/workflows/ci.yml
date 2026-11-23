@@ -1,0 +1,26 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Validar scripts Shell
+        run: |
+          chmod +x scripts/*.sh
+          bash -n scripts/*.sh
+
+      - name: Build da imagem Docker
+        run: docker build -t meu-projeto-devops:ci .
+
+      - name: Validar Docker Compose
+        run: docker compose config -q
