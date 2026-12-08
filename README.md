@@ -79,4 +79,4 @@ A cada `push` ou `pull request` na branch principal, o **GitHub Actions** execut
 ## 🏅 Certificação
 * **Curso:** DevOps 360°: Da Linha de Comando à Automação (20 horas)
 * **Instituição:** Instituto Matera (Novembro/2026)
-* **Autor:** [Jorge Luis Oliveira](https://www.linkedin.com/in/jorgeluis-dev)
+* **Autor:** [Jorge Luis Oliveira](https://www.linkedin.com/in/jorgeluissampaiodeoliveira)
